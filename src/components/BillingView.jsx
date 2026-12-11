@@ -803,11 +803,14 @@ export const BillingView = ({
               </div>
               <div className="flex gap-3">
                 <span className="w-16 text-light-on-surface-variant shrink-0">Customer</span>
-                <span className="text-light-on-surface">
-                  {selectedInvoice.customer}
-                  {selectedInvoice.phone || selectedInvoice.email ? ` (${selectedInvoice.phone || selectedInvoice.email})` : ""}
-                </span>
+                <span className="text-light-on-surface">{selectedInvoice.customer}</span>
               </div>
+              {(selectedInvoice.phone || selectedInvoice.email) && <div className="flex gap-3">
+                  <span className="w-16 text-light-on-surface-variant shrink-0">Phone</span>
+                  <span className="text-light-on-surface">
+                    {selectedInvoice.phone || selectedInvoice.email}
+                  </span>
+                </div>}
               <div className="flex gap-3">
                 <span className="w-16 text-light-on-surface-variant shrink-0">Date</span>
                 <span className="text-light-on-surface">

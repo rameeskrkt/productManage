@@ -119,8 +119,12 @@ function buildInvoiceHtml(invoice, storeName = "Folio", gstSettings = { gstNumbe
       </tr>
       <tr>
         <td style="padding: 2px 8px 2px 0; color: #333;">Customer</td>
-        <td style="padding: 2px 0;">${escapeHtml(invoice.customer)}${invoice.phone || invoice.email ? ` (${escapeHtml(invoice.phone || invoice.email)})` : ""}</td>
+        <td style="padding: 2px 0;">${escapeHtml(invoice.customer)}</td>
       </tr>
+      ${invoice.phone || invoice.email ? `<tr>
+        <td style="padding: 2px 8px 2px 0; color: #333;">Phone</td>
+        <td style="padding: 2px 0;">${escapeHtml(invoice.phone || invoice.email)}</td>
+      </tr>` : ""}
       <tr>
         <td style="padding: 2px 8px 2px 0; color: #333;">Date</td>
         <td style="padding: 2px 0;">${escapeHtml(invoice.date)}${invoice.time ? ` ${escapeHtml(invoice.time)}` : ""}</td>
