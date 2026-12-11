@@ -19,7 +19,7 @@ export const ProductCatalogView = ({
     const collectionsCount = new Set(products.map((p) => p.category)).size;
     const avgMargin = products.reduce((sum, p) => sum + calcMargin(p.cost, p.retail), 0) / (total || 1);
     const lowStockCount = products.filter(
-      (p) => p.status === "Low Stock" || p.status === "Out of Stock" || p.stock < 12
+      (p) => p.stock <= 10
     ).length;
     const outOfStockCount = products.filter((p) => p.stock === 0).length;
     return { total, collectionsCount, avgMargin, lowStockCount, outOfStockCount };
@@ -29,7 +29,7 @@ export const ProductCatalogView = ({
     const list = products.filter((p) => {
       const matchesCat = activeCategory === "All" || p.category === activeCategory;
       const matchesQuery = !q || p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q);
-      const matchesLowStock = !showLowStockOnly || p.status === "Low Stock" || p.status === "Out of Stock" || p.stock < 12;
+      const matchesLowStock = !showLowStockOnly || p.stock <= 10;
       return matchesCat && matchesQuery && matchesLowStock;
     });
     if (!sortKey) return list;
@@ -220,7 +220,7 @@ export const ProductCatalogView = ({
               {kpis.lowStockCount}
             </p>
             <span className={`font-body text-body-sm ${styles.sub}`}>
-              {showLowStockOnly ? "showing low stock (click to show all)" : kpis.lowStockCount === 0 ? "all products stocked" : "under 12 units (click to view)"}
+              {showLowStockOnly ? "showing low stock (click to show all)" : kpis.lowStockCount === 0 ? "all products stocked" : "10 or fewer units (click to view)"}
             </span>
           </div>
         </article>;

@@ -10,21 +10,21 @@ export const InventoryView = ({
   const kpis = useMemo(() => {
     const totalUnits = products.reduce((sum, p) => sum + p.stock, 0);
     const totalCostValue = products.reduce((sum, p) => sum + p.stock * p.cost, 0);
-    const restockCount = products.filter((p) => p.stock < 12).length;
+    const restockCount = products.filter((p) => p.stock <= 10).length;
     return { totalUnits, totalCostValue, restockCount };
   }, [products]);
   const filtered = useMemo(() => {
     return products.filter((p) => {
-      if (filter === "Healthy") return p.stock >= 12;
-      if (filter === "Low") return p.stock > 0 && p.stock < 12;
+      if (filter === "Healthy") return p.stock > 10;
+      if (filter === "Low") return p.stock > 0 && p.stock <= 10;
       if (filter === "Out") return p.stock === 0;
       return true;
     });
   }, [products, filter]);
   const filterChips = [
     { id: "All", label: "All Stock" },
-    { id: "Healthy", label: "Healthy (12+)" },
-    { id: "Low", label: "Low Stock (1\u201311)" },
+    { id: "Healthy", label: "Healthy (11+)" },
+    { id: "Low", label: "Low Stock (1\u201310)" },
     { id: "Out", label: "Out of Stock (0)" }
   ];
   return <div className="flex flex-col gap-gutter-lg">
@@ -110,7 +110,7 @@ export const InventoryView = ({
               {kpis.restockCount}
             </p>
             <span className="font-body text-body-sm text-light-on-surface-variant">
-              SKUs below 12 units
+              SKUs at or below 10 units
             </span>
           </div>
         </article>

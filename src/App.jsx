@@ -149,7 +149,7 @@ export default function App() {
         const nextStock = Math.max(0, p.stock + delta);
         let nextStatus = p.status;
         if (p.status !== "Draft") {
-          nextStatus = nextStock < 12 ? "Low Stock" : "Active";
+          nextStatus = nextStock <= 10 ? "Low Stock" : "Active";
         }
         return { ...p, stock: nextStock, status: nextStatus };
       })
@@ -216,7 +216,7 @@ export default function App() {
       const nextStock = Math.max(0, p.stock - billedQty);
       let nextStatus = p.status;
       if (nextStock === 0) nextStatus = "Out of Stock";
-      else if (nextStock < 12) nextStatus = "Low Stock";
+      else if (nextStock <= 10) nextStatus = "Low Stock";
       else if (p.status === "Out of Stock" || p.status === "Low Stock") nextStatus = "In Stock";
       return { ...p, stock: nextStock, status: nextStatus };
     }));
